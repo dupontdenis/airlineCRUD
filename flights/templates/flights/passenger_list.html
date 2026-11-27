@@ -1,0 +1,42 @@
+{% extends "flights/layout.html" %}
+
+{% block title %}Liste des passagers{% endblock %}
+
+{% block content %}
+<h1>Liste des passagers</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Passager</th>
+            <th>Vols</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for passenger in passenger_list %}
+        <tr>
+            <td>{{ passenger.name }}</td>
+            <td>
+                {% for flight in passenger.flights.all %}
+                    {{ flight.origin.code }} → {{ flight.destination.code }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    Aucun vol associé
+                {% endfor %}
+            </td>
+            <td>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Actions pour le passager">
+                    <a class="btn btn-outline-primary" href="{% url 'flights:passenger_detail' passenger.pk %}">Voir</a>
+                    <a class="btn btn-outline-secondary" href="{% url 'flights:passenger_update' passenger.pk %}">Modifier</a>
+                    <a class="btn btn-outline-danger" href="{% url 'flights:passenger_delete' passenger.pk %}">Supprimer</a>
+                </div>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">Aucun passager enregistré.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

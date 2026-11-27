@@ -1,0 +1,28 @@
+{% extends "flights/layout.html" %}
+
+{% block title %}{{ flight }}{% endblock %}
+
+{% block content %}
+<h1>{{ flight }}</h1>
+<dl class="row">
+    <dt class="col-sm-3">Départ</dt>
+    <dd class="col-sm-9">{{ flight.origin }}</dd>
+    <dt class="col-sm-3">Destination</dt>
+    <dd class="col-sm-9">{{ flight.destination }}</dd>
+    <dt class="col-sm-3">Durée (minutes)</dt>
+    <dd class="col-sm-9">{{ flight.duration }}</dd>
+    <dt class="col-sm-3">Passagers</dt>
+    <dd class="col-sm-9">
+        {% for passenger in flight.passengers.all %}
+            {{ passenger.name }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            Aucun passager
+        {% endfor %}
+    </dd>
+</dl>
+<div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{% url 'flights:flight_update' flight.pk %}">Modifier</a>
+    <a class="btn btn-danger" href="{% url 'flights:flight_delete' flight.pk %}">Supprimer</a>
+    <a class="btn btn-outline-secondary" href="{% url 'flights:index' %}">Retour</a>
+</div>
+{% endblock %}

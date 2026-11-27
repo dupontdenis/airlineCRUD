@@ -1,0 +1,24 @@
+{% extends "flights/layout.html" %}
+
+{% block title %}{{ passenger }}{% endblock %}
+
+{% block content %}
+<h1>{{ passenger.name }}</h1>
+<h2 class="h5 mt-4">Vols associés</h2>
+<ul>
+    {% for flight in passenger.flights.all %}
+        <li>
+            <a href="{% url 'flights:flight_detail' flight.pk %}">
+                {{ flight.origin.code }} → {{ flight.destination.code }}
+            </a>
+        </li>
+    {% empty %}
+        <li>Aucun vol associé</li>
+    {% endfor %}
+</ul>
+<div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{% url 'flights:passenger_update' passenger.pk %}">Modifier</a>
+    <a class="btn btn-danger" href="{% url 'flights:passenger_delete' passenger.pk %}">Supprimer</a>
+    <a class="btn btn-outline-secondary" href="{% url 'flights:passengers' %}">Retour</a>
+</div>
+{% endblock %}

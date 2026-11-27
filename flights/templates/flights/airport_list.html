@@ -1,0 +1,39 @@
+{% extends "flights/layout.html" %} 
+{% block title %}Liste des aéroports {% endblock %} 
+
+{% block content %}
+<h1>Liste des aéroports</h1>
+
+{% comment %} <p>
+  <a href="{% url 'flights:airport_create' %}"> Créer un aéroport </a>
+</p> {% endcomment %}
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Code</th>
+      <th>Ville</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for airport in airport_list %}
+    <tr>
+      <td>{{ airport.code }}</td>
+      <td>{{ airport.city|title }}</td>
+      <td>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Actions pour l’aéroport">
+          <a class="btn btn-outline-primary" href="{% url 'flights:airport_detail' airport.pk %}">Voir</a>
+          <a class="btn btn-outline-secondary" href="{% url 'flights:airport_update' airport.pk %}">Modifier</a>
+          <a class="btn btn-outline-danger" href="{% url 'flights:airport_delete' airport.pk %}">Supprimer</a>
+        </div>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="3">Aucun aéroport enregistré.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

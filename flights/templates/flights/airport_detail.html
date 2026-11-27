@@ -1,0 +1,18 @@
+{% extends "flights/layout.html" %}
+
+{% block title %}{{ airport }}{% endblock %}
+
+{% block content %}
+<h1>{{ airport }}</h1>
+<dl class="row">
+    <dt class="col-sm-3">Code</dt>
+    <dd class="col-sm-9">{{ airport.code }}</dd>
+    <dt class="col-sm-3">Ville</dt>
+    <dd class="col-sm-9">{{ airport.city }}</dd>
+</dl>
+<div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{% url 'flights:airport_update' airport.pk %}">Modifier</a>
+    <a class="btn btn-danger" href="{% url 'flights:airport_delete' airport.pk %}">Supprimer</a>
+    <a class="btn btn-outline-secondary" href="{% url 'flights:airports' %}">Retour</a>
+</div>
+{% endblock %}
